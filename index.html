@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ระบบจัดการสินค้า | Product Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="js/app.js" defer></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: #f4f7f5;
+            color: #294449;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #176e70, #319b91);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(23, 110, 112, 0.15);
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0f4ed;
+            font-size: 14px;
+        }
+
+        .header .tag {
+            display: inline-block;
+            background: #e7c77c;
+            color: #59451b;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* Section */
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            border: 1px solid #e4ece8;
+            box-shadow: 0 5px 18px rgba(40, 80, 70, 0.05);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: #176e70;
+            margin-bottom: 22px;
+            border-left: 5px solid #d8b66b;
+            padding-left: 13px;
+        }
+
+        /* Summary */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .summary p {
+            background: #eff7f4;
+            padding: 22px 12px;
+            border-radius: 13px;
+            text-align: center;
+            font-size: 14px;
+            border-bottom: 4px solid #319b91;
+            transition: 0.3s;
+        }
+
+        .summary p:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #dcebe5;
+        }
+
+        .summary span {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: #176e70;
+            margin-top: 10px;
+        }
+
+        /* Form */
+        #productForm {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #36565a;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d2dfda;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #319b91;
+            box-shadow: 0 0 0 3px rgba(49, 155, 145, 0.12);
+        }
+
+        /* Button */
+        button {
+            background: linear-gradient(135deg, #176e70, #319b91);
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: #125b5d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(23, 110, 112, 0.2);
+        }
+
+        #message {
+            margin-top: 18px;
+            color: #21836e;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead {
+            background: #176e70;
+            color: white;
+        }
+
+        th {
+            padding: 16px 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 15px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e7eeea;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f0f7f4;
+        }
+
+        tbody tr:hover {
+            background: #e2f1eb;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #849b96;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #productForm {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #productForm button {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                padding: 25px 18px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 20px 13px;
+            }
+
+            .summary {
+                gap: 9px;
+            }
+
+            .summary p {
+                font-size: 12px;
+                padding: 15px 5px;
+            }
+
+            .summary span {
+                font-size: 22px;
+            }
+
+            #productForm {
+                grid-template-columns: 1fr;
+            }
+
+            #productForm button {
+                grid-column: auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <h1>📦 ระบบจัดการสินค้า</h1>
+
+            <p>PRODUCT MANAGEMENT SYSTEM</p>
+
+            <p>ระบบเพิ่มสินค้า คำนวณราคา และตรวจสอบสถานะสินค้า</p>
+
+            <span class="tag">W03 - W10 PROJECT</span>
+
+        </header>
+
+
+        <!-- Summary -->
+        <section class="card">
+
+            <h2>📊 ข้อมูลสรุปสินค้า</h2>
+
+            <div class="summary">
+
+                <p>
+                    📦 รายการสินค้า
+                    <span id="count">0</span>
+                </p>
+
+                <p>
+                    🛒 จำนวนคงเหลือ
+                    <span id="units">0</span>
+                </p>
+
+                <p>
+                    💰 มูลค่ารวม
+                    <span id="total">0</span>
+                    <small>บาท</small>
+                </p>
+
+                <p>
+                    ⚠️ สินค้าใกล้หมด
+                    <span id="lowStock">0</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Product Form -->
+        <section class="card">
+
+            <h2>➕ เพิ่มข้อมูลสินค้า</h2>
+
+            <form id="productForm">
+
+                <div class="form-group">
+
+                    <label for="name">ชื่อสินค้า</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="กรอกชื่อสินค้า"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="price">ราคา (บาท)</label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        placeholder="กรอกราคา"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="quantity">จำนวน (ชิ้น)</label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        placeholder="กรอกจำนวน"
+                        min="1"
+                        step="1"
+                        required
+                    >
+
+                </div>
+
+                <button id="submitButton" type="submit">
+                    + เพิ่มสินค้า
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+
+        <!-- Product Table -->
+        <section class="card">
+
+            <h2>📋 รายการสินค้าทั้งหมด</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ชื่อสินค้า</th>
+                            <th>ราคา (บาท)</th>
+                            <th>จำนวน</th>
+                            <th>มูลค่า (บาท)</th>
+                            <th>สถานะ</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="productList">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            © 2026 PRODUCT MANAGEMENT SYSTEM
+            <br>
+            ระบบจัดการสินค้า | W03 - W10
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
